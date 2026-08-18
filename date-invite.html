@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>A Question for Rahel 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-cream:#FFF7F0;
+    --bg-pink:#FFE9F1;
+    --card-bg:#FFFFFF;
+    --accent-rose:#FF6F91;
+    --accent-rose-dark:#FF4577;
+    --accent-peach:#FFC9A0;
+    --accent-lavender:#C9B8FF;
+    --text-main:#4A3846;
+    --text-muted:#9A8798;
+    --shadow-color:rgba(255,111,145,0.18);
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-pill:999px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    min-height:100vh;
+    font-family:'Quicksand',sans-serif;
+    background:linear-gradient(160deg,var(--bg-cream) 0%,var(--bg-pink) 100%);
+    color:var(--text-main);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ambient decoration */
+  .ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;}
+  .blob-1{width:280px;height:280px;background:var(--accent-peach);top:-90px;left:-90px;animation:drift 14s ease-in-out infinite;}
+  .blob-2{width:260px;height:260px;background:var(--accent-lavender);bottom:-100px;right:-80px;animation:drift 16s ease-in-out infinite reverse;}
+  @keyframes drift{0%,100%{transform:translate(0,0);}50%{transform:translate(20px,-16px);}}
+  .float-emoji{position:absolute;font-size:1.4rem;opacity:.55;animation:floaty 6s ease-in-out infinite;}
+  .e1{top:12%;left:8%;}
+  .e2{top:78%;left:85%;animation-delay:1.2s;}
+  .e3{top:20%;left:88%;animation-delay:2.4s;}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+
+  .app-container{position:relative;z-index:1;width:100%;max-width:440px;}
+
+  .card{
+    display:none;
+    background:var(--card-bg);
+    border-radius:var(--radius-lg);
+    padding:clamp(30px,6vw,42px) clamp(22px,6vw,34px);
+    box-shadow:0 20px 60px var(--shadow-color);
+    text-align:center;
+    animation:rise .5s ease;
+  }
+  .card.active{display:block;}
+  @keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+  .eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:600;margin-bottom:10px;}
+
+  .headline{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(2rem,7vw,2.7rem);line-height:1.15;margin-bottom:10px;}
+  .headline.small{font-size:clamp(1.7rem,6vw,2.15rem);}
+
+  .sub{color:var(--text-muted);font-size:.95rem;margin-bottom:26px;}
+
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;min-height:56px;align-items:center;}
+
+  .btn{font-family:'Quicksand',sans-serif;font-weight:700;font-size:1rem;padding:15px 28px;border-radius:var(--radius-pill);border:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;}
+  .btn-primary{background:var(--accent-rose);color:#fff;box-shadow:0 10px 24px var(--shadow-color);}
+  .btn-primary:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 30px var(--shadow-color);background:var(--accent-rose-dark);}
+  .btn-primary:disabled{opacity:.7;cursor:default;transform:none;}
+  .btn-primary.pulse{animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.045);}}
+
+  .btn-ghost{background:#fff;color:var(--text-muted);border:2px solid #F1E4EA;}
+  .btn-evade{touch-action:none;}
+
+  .hint{font-size:.82rem;color:var(--text-muted);margin-top:18px;min-height:1.2em;opacity:0;transition:opacity .3s ease;}
+  .hint.show{opacity:1;}
+
+  .slot-list{display:flex;flex-direction:column;gap:12px;margin-top:6px;}
+  .slot-btn{width:100%;text-align:left;padding:16px 18px;border-radius:var(--radius-md);border:2px solid #F5E9EE;background:#FFFBF9;cursor:pointer;transition:all .18s ease;font-family:'Quicksand',sans-serif;}
+  .slot-btn:hover{border-color:var(--accent-rose);background:#FFF3F6;transform:translateY(-2px);}
+  .slot-day{font-weight:700;font-size:.95rem;}
+  .slot-time{color:var(--accent-rose-dark);font-weight:600;font-size:.85rem;margin-top:2px;}
+
+  .pin{font-size:2rem;margin-bottom:4px;}
+  .venue-name{font-family:'Caveat',cursive;font-size:2.1rem;font-weight:700;margin:2px 0 2px;}
+  .venue-meta{color:var(--text-muted);font-size:.9rem;margin-bottom:20px;}
+  .maps-link{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;color:var(--accent-rose-dark);text-decoration:none;margin-bottom:24px;padding:10px 18px;border:2px solid #FFDCE6;border-radius:var(--radius-pill);}
+  .maps-link:hover{background:#FFF3F6;}
+
+  .field-label{display:block;text-align:left;font-size:.82rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;}
+  input[type="email"]{width:100%;padding:14px 18px;border-radius:var(--radius-pill);border:2px solid #F1E4EA;font-family:'Quicksand',sans-serif;font-size:.95rem;margin-bottom:4px;outline:none;transition:border-color .2s;}
+  input[type="email"]:focus{border-color:var(--accent-rose);}
+  .field-error{color:var(--accent-rose-dark);font-size:.78rem;text-align:left;min-height:1.1em;margin-bottom:12px;}
+
+  .success-emoji{font-size:3rem;margin-bottom:8px;}
+
+  .sparkle{position:fixed;pointer-events:none;font-size:1rem;z-index:20;animation:sparkle-fade .7s ease forwards;}
+  @keyframes sparkle-fade{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-24px) scale(.6);}}
+
+  #no-btn, #cancel-btn{ z-index:15; }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="float-emoji e1">🌸</span>
+    <span class="float-emoji e2">✨</span>
+    <span class="float-emoji e3">💌</span>
+  </div>
+
+  <main class="app-container">
+
+    <section id="step-ask" class="card step active">
+      <div class="eyebrow">for Rahel</div>
+      <h1 class="headline">Rahel, will you go on a date with me?</h1>
+      <p class="sub">pick wisely 👀</p>
+      <div class="btn-row">
+        <button id="yes-btn" class="btn btn-primary pulse">Yes, let's go 💌</button>
+        <button id="no-btn" class="btn btn-ghost btn-evade" aria-disabled="true">No</button>
+      </div>
+      <p id="ask-hint" class="hint"></p>
+    </section>
+
+    <section id="step-time" class="card step">
+      <div class="eyebrow">step 2 of 3</div>
+      <h1 class="headline small">When works for you?</h1>
+      <p class="sub">three little windows, pick your favorite</p>
+      <div class="slot-list">
+        <button class="slot-btn" data-slot="slot1">
+          <div class="slot-day">Sunday, 23 Aug 2026</div>
+          <div class="slot-time">11:00 AM</div>
+        </button>
+        <button class="slot-btn" data-slot="slot2">
+          <div class="slot-day">Sunday, 23 Aug 2026</div>
+          <div class="slot-time">1:00 PM</div>
+        </button>
+        <button class="slot-btn" data-slot="slot3">
+          <div class="slot-day">Sunday, 23 Aug 2026</div>
+          <div class="slot-time">3:00 PM</div>
+        </button>
+      </div>
+    </section>
+
+    <section id="step-location" class="card step">
+      <div class="eyebrow">step 3 of 3</div>
+      <div class="pin">📍</div>
+      <div class="venue-name" id="venue-name"></div>
+      <div class="venue-meta" id="venue-meta"></div>
+      <a id="maps-link" class="maps-link" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      <div style="text-align:left;">
+        <label class="field-label" for="email-input">Your email</label>
+        <input type="email" id="email-input" placeholder="so I can add you to the calendar" autocomplete="email" />
+        <div class="field-error" id="email-error"></div>
+      </div>
+      <div class="btn-row" style="margin-top:6px;">
+        <button id="confirm-btn" class="btn btn-primary">Confirm our date 💕</button>
+        <button id="cancel-btn" class="btn btn-ghost btn-evade" aria-disabled="true">Cancel</button>
+      </div>
+    </section>
+
+    <section id="step-success" class="card step">
+      <div class="success-emoji">🎉</div>
+      <h1 class="headline">It's a date!</h1>
+      <p class="sub" id="success-recap"></p>
+      <p style="font-size:.85rem;color:var(--text-muted);">Check your email — the calendar invite is on its way ✨</p>
+    </section>
+
+  </main>
+
+<script>
+  // ---- Slot data (edit here if plans change) ----
+  const SLOTS = {
+    slot1: { date: "Sunday, 23 Aug 2026", time: "11:00 AM", venue: "Afterseven Cafe, BSD", mapsUrl: "https://maps.app.goo.gl/wKt5edmB7V7ctGhPA" },
+    slot2: { date: "Sunday, 23 Aug 2026", time: "1:00 PM",  venue: "Obihiro Nikudon",       mapsUrl: "https://maps.app.goo.gl/h1HkqdV1mTiwp6zD7" },
+    slot3: { date: "Sunday, 23 Aug 2026", time: "3:00 PM",  venue: "1 & 4 Tea Bar",          mapsUrl: "https://maps.app.goo.gl/V8mVtvoKZAaQuc6B8" }
+  };
+
+  // ---- Backend hook (wired up in phase 2) ----
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_8KiNyw1PuXTNdFAcrE6EgQSUjhstAH1us-KT8FyWAkQg1EDyiFotrkmR8gYorT-E2A/exec";
+
+  let currentSlotKey = null;
+
+  function goToStep(id){
+    document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function spawnSparkles(x,y){
+    const glyphs = ['✨','💫','🌸'];
+    for(let i=0;i<3;i++){
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      s.style.left = (x + (Math.random()*30-15)) + 'px';
+      s.style.top = (y + (Math.random()*20-10)) + 'px';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(), 750);
+    }
+  }
+
+  // Makes a button dodge on hover/touch/focus, and never actually "activate".
+  function makeEvasive(btn, opts = {}){
+    let dodgeCount = 0;
+    let isFixed = false;
+    const labels = opts.labels || ['No'];
+
+    function evade(e){
+      if(e && e.preventDefault) e.preventDefault();
+      const rect = btn.getBoundingClientRect();
+      if(!isFixed){
+        btn.style.position = 'fixed';
+        btn.style.left = rect.left + 'px';
+        btn.style.top = rect.top + 'px';
+        btn.style.margin = '0';
+        isFixed = true;
+        btn.offsetHeight; // force reflow before transition kicks in
+      }
+      const w = btn.offsetWidth, h = btn.offsetHeight, margin = 20;
+      const maxX = Math.max(margin, window.innerWidth - w - margin);
+      const maxY = Math.max(margin, window.innerHeight - h - margin);
+      const newX = margin + Math.random() * (maxX - margin);
+      const newY = margin + Math.random() * (maxY - margin);
+      btn.style.transition = 'left .35s cubic-bezier(.34,1.56,.64,1), top .35s cubic-bezier(.34,1.56,.64,1)';
+      btn.style.left = newX + 'px';
+      btn.style.top = newY + 'px';
+      spawnSparkles(newX + w/2, newY + h/2);
+
+      dodgeCount++;
+      btn.textContent = labels[Math.min(dodgeCount, labels.length - 1)];
+      if(opts.onDodge) opts.onDodge(dodgeCount);
+    }
+
+    btn.addEventListener('pointerenter', evade);
+    btn.addEventListener('touchstart', evade, { passive:false });
+    btn.addEventListener('focus', evade);
+    btn.addEventListener('click', evade);
+  }
+
+  // ---- Step 1: Ask ----
+  document.getElementById('yes-btn').addEventListener('click', () => goToStep('step-time'));
+
+  makeEvasive(document.getElementById('no-btn'), {
+    labels: ['No','Nope','Try again','Nuh-uh','Not today','Still no 😅','Almost!','Nice try','Come on now','😂'],
+    onDodge: (count) => {
+      const hint = document.getElementById('ask-hint');
+      if(count === 2){ hint.textContent = "the \u201cno\u201d button doesn\u2019t really work, huh 👀"; hint.classList.add('show'); }
+      else if(count === 5){ hint.textContent = "just say yes already 🥺"; }
+    }
+  });
+
+  // ---- Step 2: Time slots ----
+  document.querySelectorAll('.slot-btn').forEach(btn=>{
+    btn.addEventListener('click', () => {
+      currentSlotKey = btn.dataset.slot;
+      const slot = SLOTS[currentSlotKey];
+      document.getElementById('venue-name').textContent = slot.venue;
+      document.getElementById('venue-meta').textContent = `${slot.date} · ${slot.time}`;
+      document.getElementById('maps-link').href = slot.mapsUrl;
+      goToStep('step-location');
+    });
+  });
+
+  // ---- Step 3: Location + confirm ----
+  makeEvasive(document.getElementById('cancel-btn'), {
+    labels: ['Cancel','Nope','Not leaving','Try again','Still here 😅']
+  });
+
+  const emailInput = document.getElementById('email-input');
+  const emailError = document.getElementById('email-error');
+  const confirmBtn = document.getElementById('confirm-btn');
+
+  confirmBtn.addEventListener('click', async () => {
+    const email = emailInput.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!emailOk){
+      emailError.textContent = 'Enter a valid email so the invite can reach you';
+      emailInput.focus();
+      return;
+    }
+    emailError.textContent = '';
+    confirmBtn.disabled = true;
+    const originalLabel = confirmBtn.textContent;
+    confirmBtn.textContent = 'Adding to the calendar…';
+
+    const slot = SLOTS[currentSlotKey];
+    const payload = {
+      slotKey: currentSlotKey,
+      date: slot.date,
+      time: slot.time,
+      venue: slot.venue,
+      mapsUrl: slot.mapsUrl,
+      guestName: 'Rahel',
+      guestEmail: email
+    };
+
+    try{
+      if(APPS_SCRIPT_URL.includes('PASTE_YOUR')){
+        // Preview mode: no backend wired up yet, just simulate the round trip.
+        await new Promise(r => setTimeout(r, 900));
+      } else {
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // Apps Script web apps commonly require this from the browser
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      }
+      document.getElementById('success-recap').textContent = `${slot.date}, ${slot.time} at ${slot.venue}`;
+      spawnSparkles(window.innerWidth/2, window.innerHeight/3);
+      goToStep('step-success');
+    } catch(err){
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Something went wrong — try again';
+      setTimeout(()=>{ confirmBtn.textContent = originalLabel; }, 2000);
+    }
+  });
+</script>
+</body>
+</html>
