@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>A Question for Rahel 💌</title>
+<title>A Question for Rahel 🎉</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg-cream:#FFF7F0;
-    --bg-pink:#FFE9F1;
+    --bg-cream:#FFF8EC;
+    --bg-tint:#FFEFD9;
     --card-bg:#FFFFFF;
-    --accent-rose:#FF6F91;
-    --accent-rose-dark:#FF4577;
-    --accent-peach:#FFC9A0;
-    --accent-lavender:#C9B8FF;
-    --text-main:#4A3846;
-    --text-muted:#9A8798;
-    --shadow-color:rgba(255,111,145,0.18);
+    --accent-primary:#FF6B35;
+    --accent-primary-dark:#E8531E;
+    --accent-secondary:#FFC145;
+    --accent-tertiary:#00B8A9;
+    --text-main:#2E2A26;
+    --text-muted:#8A8078;
+    --shadow-color:rgba(255,107,53,0.20);
     --radius-lg:28px;
     --radius-md:18px;
     --radius-pill:999px;
@@ -28,7 +28,7 @@
   body{
     min-height:100vh;
     font-family:'Quicksand',sans-serif;
-    background:linear-gradient(160deg,var(--bg-cream) 0%,var(--bg-pink) 100%);
+    background:linear-gradient(160deg,var(--bg-cream) 0%,var(--bg-tint) 100%);
     color:var(--text-main);
     display:flex;align-items:center;justify-content:center;
     padding:24px;
@@ -38,9 +38,9 @@
 
   /* ambient decoration */
   .ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
-  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;}
-  .blob-1{width:280px;height:280px;background:var(--accent-peach);top:-90px;left:-90px;animation:drift 14s ease-in-out infinite;}
-  .blob-2{width:260px;height:260px;background:var(--accent-lavender);bottom:-100px;right:-80px;animation:drift 16s ease-in-out infinite reverse;}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;}
+  .blob-1{width:280px;height:280px;background:var(--accent-secondary);top:-90px;left:-90px;animation:drift 14s ease-in-out infinite;}
+  .blob-2{width:260px;height:260px;background:var(--accent-tertiary);bottom:-100px;right:-80px;animation:drift 16s ease-in-out infinite reverse;}
   @keyframes drift{0%,100%{transform:translate(0,0);}50%{transform:translate(20px,-16px);}}
   .float-emoji{position:absolute;font-size:1.4rem;opacity:.55;animation:floaty 6s ease-in-out infinite;}
   .e1{top:12%;left:8%;}
@@ -72,41 +72,42 @@
   .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;min-height:56px;align-items:center;}
 
   .btn{font-family:'Quicksand',sans-serif;font-weight:700;font-size:1rem;padding:15px 28px;border-radius:var(--radius-pill);border:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;}
-  .btn-primary{background:var(--accent-rose);color:#fff;box-shadow:0 10px 24px var(--shadow-color);}
-  .btn-primary:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 30px var(--shadow-color);background:var(--accent-rose-dark);}
+  .btn-primary{background:var(--accent-primary);color:#fff;box-shadow:0 10px 24px var(--shadow-color);}
+  .btn-primary:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 14px 30px var(--shadow-color);background:var(--accent-primary-dark);}
   .btn-primary:disabled{opacity:.7;cursor:default;transform:none;}
   .btn-primary.pulse{animation:pulse 2.2s ease-in-out infinite;}
   @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.045);}}
 
-  .btn-ghost{background:#fff;color:var(--text-muted);border:2px solid #F1E4EA;}
+  .btn-ghost{background:#fff;color:var(--text-muted);border:2px solid #F0E4D3;}
+  .btn-ghost:hover{border-color:var(--accent-primary);color:var(--accent-primary-dark);}
   .btn-evade{touch-action:none;}
 
   .hint{font-size:.82rem;color:var(--text-muted);margin-top:18px;min-height:1.2em;opacity:0;transition:opacity .3s ease;}
   .hint.show{opacity:1;}
 
   .slot-list{display:flex;flex-direction:column;gap:12px;margin-top:6px;}
-  .slot-btn{width:100%;text-align:left;padding:16px 18px;border-radius:var(--radius-md);border:2px solid #F5E9EE;background:#FFFBF9;cursor:pointer;transition:all .18s ease;font-family:'Quicksand',sans-serif;}
-  .slot-btn:hover{border-color:var(--accent-rose);background:#FFF3F6;transform:translateY(-2px);}
+  .slot-btn{width:100%;text-align:left;padding:16px 18px;border-radius:var(--radius-md);border:2px solid #F0E4D3;background:#FFFCF6;cursor:pointer;transition:all .18s ease;font-family:'Quicksand',sans-serif;}
+  .slot-btn:hover{border-color:var(--accent-primary);background:#FFF2E0;transform:translateY(-2px);}
   .slot-day{font-weight:700;font-size:.95rem;}
-  .slot-time{color:var(--accent-rose-dark);font-weight:600;font-size:.85rem;margin-top:2px;}
+  .slot-time{color:var(--accent-primary-dark);font-weight:600;font-size:.85rem;margin-top:2px;}
 
   .pin{font-size:2rem;margin-bottom:4px;}
   .venue-name{font-family:'Caveat',cursive;font-size:2.1rem;font-weight:700;margin:2px 0 2px;}
   .venue-meta{color:var(--text-muted);font-size:.9rem;margin-bottom:20px;}
-  .maps-link{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;color:var(--accent-rose-dark);text-decoration:none;margin-bottom:24px;padding:10px 18px;border:2px solid #FFDCE6;border-radius:var(--radius-pill);}
-  .maps-link:hover{background:#FFF3F6;}
+  .maps-link{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;color:var(--accent-primary-dark);text-decoration:none;margin-bottom:24px;padding:10px 18px;border:2px solid #FFE0B8;border-radius:var(--radius-pill);}
+  .maps-link:hover{background:#FFF2E0;}
 
   .field-label{display:block;text-align:left;font-size:.82rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;}
-  input[type="email"]{width:100%;padding:14px 18px;border-radius:var(--radius-pill);border:2px solid #F1E4EA;font-family:'Quicksand',sans-serif;font-size:.95rem;margin-bottom:4px;outline:none;transition:border-color .2s;}
-  input[type="email"]:focus{border-color:var(--accent-rose);}
-  .field-error{color:var(--accent-rose-dark);font-size:.78rem;text-align:left;min-height:1.1em;margin-bottom:12px;}
+  input[type="email"]{width:100%;padding:14px 18px;border-radius:var(--radius-pill);border:2px solid #F0E4D3;font-family:'Quicksand',sans-serif;font-size:.95rem;margin-bottom:4px;outline:none;transition:border-color .2s;}
+  input[type="email"]:focus{border-color:var(--accent-primary);}
+  .field-error{color:var(--accent-primary-dark);font-size:.78rem;text-align:left;min-height:1.1em;margin-bottom:12px;}
 
   .success-emoji{font-size:3rem;margin-bottom:8px;}
 
   .sparkle{position:fixed;pointer-events:none;font-size:1rem;z-index:20;animation:sparkle-fade .7s ease forwards;}
   @keyframes sparkle-fade{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-24px) scale(.6);}}
 
-  #no-btn, #cancel-btn{ z-index:15; }
+  #no-btn{ z-index:15; }
 
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
@@ -118,9 +119,9 @@
   <div class="ambient" aria-hidden="true">
     <span class="blob blob-1"></span>
     <span class="blob blob-2"></span>
-    <span class="float-emoji e1">🌸</span>
+    <span class="float-emoji e1">🎉</span>
     <span class="float-emoji e2">✨</span>
-    <span class="float-emoji e3">💌</span>
+    <span class="float-emoji e3">🌟</span>
   </div>
 
   <main class="app-container">
@@ -169,7 +170,7 @@
       </div>
       <div class="btn-row" style="margin-top:6px;">
         <button id="confirm-btn" class="btn btn-primary">Confirm our date 💕</button>
-        <button id="cancel-btn" class="btn btn-ghost btn-evade" aria-disabled="true">Cancel</button>
+        <button id="cancel-btn" class="btn btn-ghost">Cancel</button>
       </div>
     </section>
 
@@ -190,7 +191,7 @@
     slot3: { date: "Sunday, 23 Aug 2026", time: "3:00 PM",  venue: "1 & 4 Tea Bar",          mapsUrl: "https://maps.app.goo.gl/V8mVtvoKZAaQuc6B8" }
   };
 
-  // ---- Backend hook (wired up in phase 2) ----
+  // ---- Backend hook ----
   const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_8KiNyw1PuXTNdFAcrE6EgQSUjhstAH1us-KT8FyWAkQg1EDyiFotrkmR8gYorT-E2A/exec";
 
   let currentSlotKey = null;
@@ -201,7 +202,7 @@
   }
 
   function spawnSparkles(x,y){
-    const glyphs = ['✨','💫','🌸'];
+    const glyphs = ['✨','💫','⭐'];
     for(let i=0;i<3;i++){
       const s = document.createElement('span');
       s.className = 'sparkle';
@@ -276,8 +277,9 @@
   });
 
   // ---- Step 3: Location + confirm ----
-  makeEvasive(document.getElementById('cancel-btn'), {
-    labels: ['Cancel','Nope','Not leaving','Try again','Still here 😅']
+  // Cancel is a real, clickable button that takes you back to pick a different time.
+  document.getElementById('cancel-btn').addEventListener('click', () => {
+    goToStep('step-time');
   });
 
   const emailInput = document.getElementById('email-input');
